@@ -1,0 +1,16 @@
+{
+  "id": "/logicly/",
+  "name": "Logicly",
+  "short_name": "Logicly",
+  "description": "Sudoku, logic, memory, maths, word and knowledge puzzles.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffc93c",
+  "theme_color": "#ffc93c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
