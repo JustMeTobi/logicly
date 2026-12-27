@@ -79,7 +79,7 @@ const sq=(x,y,s,f,o='')=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx=
 const T=(x,y,s,t,f)=>`<text x="${x}" y="${y}" font-family="Gabarito,sans-serif" font-weight="700" font-size="${s}" text-anchor="middle" fill="${f}">${t}</text>`;
 const grid=(n,on)=>rng(n*n).map(i=>{const s=72/n;return sq(4+i%n*s,4+Math.floor(i/n)*s,s-3,on.includes(i)?'var(--acc)':'var(--tint)')}).join('');
 const icon=g=>`<svg viewBox="0 0 80 80" aria-hidden="true">${{
- sudoku:grid(3,[4])+T(16,24,19,5,'var(--ink)')+T(63,24,19,3,'var(--ink)')+T(39.5,47,19,9,'var(--on)')+T(16,71,19,1,'var(--ink)')+T(63,71,19,7,'var(--ink)'),
+ sudoku:grid(3,[4])+T(14.5,21,19,5,'var(--ink)')+T(62.5,21,19,3,'var(--ink)')+T(38.5,45,19,9,'var(--on)')+T(14.5,69,19,1,'var(--ink)')+T(62.5,69,19,7,'var(--ink)'),
  picture:grid(5,[1,3,5,6,7,8,9,10,11,12,13,14,16,17,18,22]),
  memory:grid(3,[0,4,5,7]),
  maths:`<circle cx="40" cy="40" r="36" fill="var(--tint)"/><path d="M24 31h32M40 15v32M24 60h32" stroke="var(--acc)" stroke-width="8" stroke-linecap="round"/>`,
@@ -167,7 +167,7 @@ const PLAY={
 sudoku(){
  let r=S.run.sudoku;if(!r){const x=makeSudoku(S.lv.sudoku);r=S.run.sudoku={p:x.p,sol:x.sol,v:[...x.p],n:Array(81).fill(0),h:[],hints:0,sel:40};save()}
  let notes=false;
- shell('sudoku',`<div class="sud" role="group" aria-label="Sudoku board">${rng(81).map(i=>`<button data-i="${i}"></button>`).join('')}</div><p class="say" id="say" aria-live="polite">Choose a square, then a number.</p><div class="pad">${rng(9).map(i=>`<button data-v="${i+1}">${i+1}<small></small></button>`).join('')}</div><div class="row"><button id="nt" aria-pressed="false">Notes</button><button id="er">Erase</button><button id="un">Undo</button><button id="hi">Hint</button><button id="ck" aria-pressed="${S.check}">Show mistakes</button><button id="nw">New puzzle</button></div>`);
+ shell('sudoku',`<div class="sud" role="group" aria-label="Sudoku board">${rng(81).map(i=>`<button data-i="${i}"></button>`).join('')}</div><p class="say" id="say" aria-live="polite">Choose a square, then a number.</p><div class="pad">${rng(9).map(i=>`<button data-v="${i+1}">${i+1}<small></small></button>`).join('')}</div><div class="act"><button id="nt" aria-pressed="false">Notes</button><button id="er">Erase</button><button id="un">Undo</button><button id="hi">Hint</button><button id="ck" aria-pressed="${S.check}">Show mistakes</button><button id="nw">New puzzle</button></div>`);
  const C=[...app.querySelectorAll('.sud button')],P=[...app.querySelectorAll('.pad button')];
  const draw=()=>{const sv=r.v[r.sel];C.forEach((b,i)=>{const v=r.v[i];b.className=[r.p[i]&&'giv',PE[r.sel].includes(i)&&'peer',sv&&v==sv&&'same',v&&!r.p[i]&&S.check&&v!=r.sol[i]&&'bad',i==r.sel&&'sel'].filter(Boolean).join(' ');
    b.innerHTML=v||(r.n[i]?`<span class="nt">${rng(9).map(k=>`<i>${r.n[i]>>(k+1)&1?k+1:''}</i>`).join('')}</span>`:'');b.tabIndex=i==r.sel?0:-1;b.setAttribute('aria-label',`Row ${(i/9|0)+1}, column ${i%9+1}, ${v||'empty'}`)});
@@ -194,11 +194,11 @@ sudoku(){
 picture(){
  let r=S.run.picture;if(!r){const x=makePic(S.lv.picture);r=S.run.picture={...x,v:Array(x.n*x.n).fill(0),h:[],hints:0};save()}
  const n=r.n,row=i=>rng(n).map(j=>i*n+j),col=i=>rng(n).map(j=>j*n+i),cl=x=>{const c=clue(x.map(k=>r.s[k]));return c.length?c:[0]};let mode=1;
- shell('picture',`<div class="non" style="grid-template-columns:minmax(44px,auto) repeat(${n},minmax(0,1fr))"><span></span>${rng(n).map(i=>`<div class="c t" data-c="${i}">${cl(col(i)).map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}${rng(n).map(i=>`<div class="c" data-r="${i}">${cl(row(i)).map(x=>`<span>${x}</span>`).join('')}</div>${row(i).map(k=>`<button data-k="${k}" class="k"></button>`).join('')}`).join('')}</div><p class="say" id="say" aria-live="polite">Each number is a run of filled squares, in order.</p><div class="row"><button id="mf" aria-pressed="true">Fill</button><button id="mx" aria-pressed="false">Mark empty</button><button id="un">Undo</button><button id="hi">Hint</button><button id="nw">New puzzle</button></div>`);
+ shell('picture',`<div class="non" style="grid-template-columns:minmax(44px,auto) repeat(${n},minmax(0,1fr))"><span></span>${rng(n).map(i=>`<div class="c t" data-c="${i}">${cl(col(i)).map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}${rng(n).map(i=>`<div class="c" data-r="${i}">${cl(row(i)).map(x=>`<span>${x}</span>`).join('')}</div>${row(i).map(k=>`<button data-k="${k}" class="k"></button>`).join('')}`).join('')}</div><p class="say" id="say" aria-live="polite">Each number is a run of filled squares, in order.</p><div class="act"><button id="mf" aria-pressed="true">Fill</button><button id="mx" aria-pressed="false">Mark empty</button><button id="un">Undo</button><button id="hi">Hint</button><button id="nw">New puzzle</button></div>`);
  const C=[...app.querySelectorAll('.k')],eq=x=>clue(x.map(k=>r.v[k]==1)).join()==clue(x.map(k=>r.s[k])).join();
  const draw=()=>{C.forEach((b,k)=>{const v=r.v[k];b.className='k'+(v==1?' f':'')+(n>5&&k%n==4&&n!=6?' r5':'')+(n>6&&(k/n|0)==4?' b5':'');b.textContent=v==2?'×':'';b.setAttribute('aria-label',`Row ${(k/n|0)+1}, column ${k%n+1}, ${['blank','filled','marked empty'][v]}`)});
   rng(n).forEach(i=>{$(`[data-r="${i}"]`).classList.toggle('ok',eq(row(i)));$(`[data-c="${i}"]`).classList.toggle('ok',eq(col(i)))});$('#un').disabled=!r.h.length;save()};
- const pic=()=>`<svg viewBox="0 0 ${n} ${n}" style="display:block;width:min(240px,60vw);margin:18px auto 0" role="img" aria-label="The finished shape"><rect width="${n}" height="${n}" fill="var(--tint)"/>${r.s.map((v,k)=>v?`<rect x="${k%n}" y="${k/n|0}" width="1.02" height="1.02" fill="var(--acc)"/>`:'').join('')}</svg>`;
+ const pic=()=>`<svg viewBox="0 0 ${n} ${n}" style="width:min(240px,60vw);margin:18px auto 0" role="img" aria-label="The finished shape"><rect width="${n}" height="${n}" fill="var(--tint)"/>${r.s.map((v,k)=>v?`<rect x="${k%n}" y="${k/n|0}" width="1.02" height="1.02" fill="var(--acc)"/>`:'').join('')}</svg>`;
  const end=()=>{if(rng(n).every(i=>eq(row(i))&&eq(col(i))))finish('picture',r.hints<=2,'Shape uncovered',r.hints?`Finished with ${r.hints} hint${r.hints>1?'s':''}.`:'Finished without a single hint.',pic())};
  const keep=()=>{r.h.push([...r.v]);if(r.h.length>60)r.h.shift();r.touched=true};
  let paint=null;const box=$('.non');

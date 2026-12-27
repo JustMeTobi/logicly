@@ -1,7 +1,7 @@
 /* Makes Logicly work offline. Bump VERSION whenever any file changes.
    The files are kept in IndexedDB, not the Cache API: QuestFit runs on the same
    web address, and its service worker deletes every cache that isn't its own. */
-const VERSION = 'logicly-v1';
+const VERSION = 'logicly-v2';
 const FILES = ['./', 'manifest.json', 'css/style.css', 'js/app.js', 'fonts/gabarito.woff2', 'fonts/figtree.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 const url = f => new URL(f, self.registration.scope).href;

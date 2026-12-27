@@ -11,6 +11,7 @@ A puzzle app for the phone: a static PWA in plain HTML, CSS and vanilla JS, with
 
 1. `node --check` the changed JS files.
 2. Run `node tests/test.js` (Playwright and Chromium needed).
-3. Bump `VERSION` in `sw.js`, or phones keep the old files. An open app gets the new version the next time it is opened.
+3. The owner uses an iPhone. Chrome tests miss Safari layout bugs, so check layout changes in WebKit too.
+4. Bump `VERSION` in `sw.js`, or phones keep the old files. An open app gets the new version the next time it is opened.
 
 The owner isn't a programmer: answer in plain, short language. No AI model names in commits or code.

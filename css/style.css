@@ -10,15 +10,18 @@
 --sky:light-dark(#5cc6cf,#125561);--orb:light-dark(#fff7d1,#f8dfa0);--h1:light-dark(#2f9ba5,#0f4650);--h2:light-dark(#18727d,#0b363f);--h3:light-dark(#0b4b55,#07262d);
 --acc:light-dark(#c4351f,#ff9e80);--on:light-dark(#fff,#3a1006);--tint:light-dark(#bfe9e8,#1d555d);--same:light-dark(#8fd8d8,#2b7781)}
 :root[data-m=bed],:root[data-m=bed][data-theme]{color-scheme:dark;
---bg:#24132b;--card:#351f3e;--ink:#f6e6ee;--soft:#c9aabd;--line:#644569;
+--bg:#24132b;--card:#432b4d;--ink:#f6e6ee;--soft:#c9aabd;--line:#75557b;
 --sky:#3a1f45;--orb:#f8e3d0;--h1:#4d2a52;--h2:#341a3b;--h3:#1c0e22;
---acc:#f2a093;--on:#33131a;--tint:#4a2c54;--same:#70457a;--bad:#ffb3b3;--badbg:#75283a}
+--acc:#f2a093;--on:#33131a;--tint:#5c3b67;--same:#85558f;--bad:#ffb3b3;--badbg:#75283a}
 *{box-sizing:border-box;min-width:0}
+/* Safari stretches an SVG that has no size of its own: always give each one a width */
+svg{display:block;flex:none;aspect-ratio:1}
+.hero svg.sc{aspect-ratio:auto}
 html,body{min-height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:700;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,7vw,52px)}h2{font-size:27px}h3{font-size:20px}p{margin:0}
-button{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{margin:0;-webkit-appearance:none;appearance:none;font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button.go{background:var(--acc);color:var(--on);border-color:var(--acc);min-height:52px;padding:12px 24px;font-size:18px}
@@ -26,6 +29,7 @@ button:disabled{opacity:.45;cursor:default}
 .w{max-width:960px;margin:auto;padding-inline:max(18px,4vw)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .soft{color:var(--soft)}
+.act{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.act button{padding-inline:4px;font-size:15px}
 /* home */
 .hero{position:relative;background:var(--sky);overflow:hidden}
 .hero svg.sc{position:absolute;inset:0;width:100%;height:100%}
@@ -40,7 +44,8 @@ button:disabled{opacity:.45;cursor:default}
 .bus,.house,.star{display:none}[data-m=road] .bus,[data-m=day] .house,[data-m=bed] .house,[data-m=bed] .star{display:block}
 .sec{padding-block:36px 0}.sec:last-child{padding-bottom:56px}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:16px}
-.games button{display:grid;grid-template-columns:60px 1fr;gap:14px;text-align:left;align-items:center;padding:14px}
+.games button{display:flex;gap:16px;text-align:left;align-items:center;padding:14px}
+.games svg{width:60px;height:60px}.games button>span{flex:1}
 .games span span{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-top:3px}
 .games b{font:700 19px/1.1 Gabarito,sans-serif}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px;max-width:480px}
